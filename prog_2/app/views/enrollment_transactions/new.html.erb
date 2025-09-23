@@ -1,0 +1,11 @@
+<% content_for :title, "New enrollment transaction" %>
+
+<h1>New enrollment transaction</h1>
+
+<%= render "form", enrollment_transaction: @enrollment_transaction %>
+
+<br>
+
+<div>
+  <%= link_to "Back to enrollment transactions", enrollment_transactions_path %>
+</div>

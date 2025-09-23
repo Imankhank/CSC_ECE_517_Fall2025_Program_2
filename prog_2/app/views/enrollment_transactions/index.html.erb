@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Enrollment transactions" %>
+
+<h1>Enrollment transactions</h1>
+
+<div id="enrollment_transactions">
+  <% @enrollment_transactions.each do |enrollment_transaction| %>
+    <%= render enrollment_transaction %>
+    <p>
+      <%= link_to "Show this enrollment transaction", enrollment_transaction %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New enrollment transaction", new_enrollment_transaction_path %>

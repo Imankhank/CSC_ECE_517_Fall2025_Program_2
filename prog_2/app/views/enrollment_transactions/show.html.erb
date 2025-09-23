@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @enrollment_transaction %>
+
+<div>
+  <%= link_to "Edit this enrollment transaction", edit_enrollment_transaction_path(@enrollment_transaction) %> |
+  <%= link_to "Back to enrollment transactions", enrollment_transactions_path %>
+
+  <%= button_to "Destroy this enrollment transaction", @enrollment_transaction, method: :delete %>
+</div>
