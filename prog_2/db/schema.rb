@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_23_192800) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_23_193805) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "password"
@@ -36,6 +36,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_192800) do
     t.string "phone_number"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "course_id", null: false
+    t.integer "student_id", null: false
+    t.index ["course_id"], name: "index_enrollment_transactions_on_course_id"
+    t.index ["student_id"], name: "index_enrollment_transactions_on_student_id"
   end
 
   create_table "feedbacks", force: :cascade do |t|
@@ -43,6 +47,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_192800) do
     t.string "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "course_id", null: false
+    t.integer "student_id", null: false
+    t.index ["course_id"], name: "index_feedbacks_on_course_id"
+    t.index ["student_id"], name: "index_feedbacks_on_student_id"
   end
 
   create_table "students", force: :cascade do |t|
@@ -55,4 +63,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_192800) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "enrollment_transactions", "courses"
+  add_foreign_key "enrollment_transactions", "students"
+  add_foreign_key "feedbacks", "courses"
+  add_foreign_key "feedbacks", "students"
 end
