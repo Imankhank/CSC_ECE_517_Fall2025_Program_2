@@ -1,5 +1,7 @@
 class StudentsController < ApplicationController
   before_action :set_student, only: %i[ show edit update destroy ]
+  before_action :require_student_login, only: [:edit, :update, :destroy, :show]
+
 
   # GET /students or /students.json
   def index
@@ -17,6 +19,9 @@ class StudentsController < ApplicationController
 
   # GET /students/1/edit
   def edit
+    if(session[:student_id] != @student.id)
+      redirect_to students_path, alert: "You can only edit your own profile"
+    end
   end
 
   # POST /students or /students.json
@@ -49,6 +54,11 @@ class StudentsController < ApplicationController
 
   # DELETE /students/1 or /students/1.json
   def destroy
+    if(session[:student_id] != @student.id)
+      redirect_to students_path, alert: "You can only destroy yourself"
+      return
+    end
+
     @student.destroy!
 
     respond_to do |format|

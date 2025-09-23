@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_23_193805) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_23_210257) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "password"
@@ -18,6 +18,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_193805) do
     t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
   end
 
   create_table "courses", force: :cascade do |t|
@@ -31,9 +32,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_193805) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "enrollment_transactions", force: :cascade do |t|
-    t.integer "enrollment_number"
+  create_table "enrollment_transactions", primary_key: "enrollment_number", force: :cascade do |t|
     t.string "phone_number"
+    t.integer "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "course_id", null: false
@@ -62,6 +63,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_193805) do
     t.string "phone_number"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
   end
 
   add_foreign_key "enrollment_transactions", "courses"

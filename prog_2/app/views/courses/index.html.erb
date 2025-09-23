@@ -1,16 +1,57 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Courses" %>
 
 <h1>Courses</h1>
 
-<div id="courses">
-  <% @courses.each do |course| %>
-    <%= render course %>
-    <p>
-      <%= link_to "Show this course", course %>
-    </p>
-  <% end %>
+
+<div>
+  <label for="courseSearch">Search by Instructor:</label>
+  <input type="text" id="courseSearch" placeholder="Type instructor name...">
 </div>
+<hr>
+
+<table id="coursesTable">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Instructor</th>
+      <th>Schedule</th>
+      <th>Capacity</th>
+      <th>Waitlist</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @courses.each do |course| %>
+      <tr>
+        <td><%= course.title %></td>
+        <td class="instructor"><%= course.instructor_name %></td>
+        <td><%= course.schedule %></td>
+        <td><%= course.capacity %></td>
+        <td><%= course.waitlist_capacity %></td>
+        <td><%= link_to "Show", course %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("courseSearch");
+    const rows = document.querySelectorAll("#coursesTable tbody tr");
+
+    input.addEventListener("keyup", () => {
+      const filter = input.value.toLowerCase();
+
+      rows.forEach(row => {
+        const instructor = row.querySelector(".instructor").textContent.toLowerCase();
+        if (instructor.includes(filter)) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
 
 <%= link_to "New course", new_course_path %>

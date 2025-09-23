@@ -1,5 +1,3 @@
-<p style="color: green"><%= notice %></p>
-
 <%= render @course %>
 
 <div>
@@ -8,3 +6,10 @@
 
   <%= button_to "Destroy this course", @course, method: :delete %>
 </div>
+
+
+<% if student_logged_in? %>
+  <div>
+    <%= button_to "Enroll in this course", enrollment_transactions_path(@course), method: :post %>
+  </div>
+<% end %>

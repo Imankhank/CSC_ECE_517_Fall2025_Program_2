@@ -21,7 +21,16 @@ class EnrollmentTransactionsController < ApplicationController
 
   # POST /enrollment_transactions or /enrollment_transactions.json
   def create
-    @enrollment_transaction = EnrollmentTransaction.new(enrollment_transaction_params)
+    @enrollment_transaction = EnrollmentTransaction.new(
+      student_id: session[:student_id],
+      course_id: params[:id],
+      
+    )
+
+    @enrollment_transaction.course_id = 
+    @enrollment_transaction.student_id = 
+    @enrollment_transaction.enrollment_number = 
+    @enrollment_transaction.phone_number = 
 
     respond_to do |format|
       if @enrollment_transaction.save
